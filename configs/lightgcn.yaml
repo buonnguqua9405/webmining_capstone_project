@@ -1,0 +1,28 @@
+# LightGCN training and warm-start evaluation on MovieLens.
+seed: 42
+device: auto
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  positive_threshold: 4
+  split_method: global_time
+  split_ratios: [0.8, 0.1, 0.1]
+model:
+  name: lightgcn
+  embedding_dim: 64
+  num_layers: 2
+training:
+  epochs: 100
+  batch_size: 2048
+  learning_rate: 0.001
+  l2_reg: 0.0001
+  negatives_per_positive: 1
+  popularity_mix: 0.0  # 0 = uniform; 0.5 mixes uniform and sqrt(train positive counts).
+  eval_every: 1
+  early_stopping_patience: 10
+evaluation:
+  top_k: [10, 20]
+  user_batch_size: 256
+  monitor: ndcg@20
+  candidate_policy: train_positive_items
+output_dir: outputs/lightgcn_run_001

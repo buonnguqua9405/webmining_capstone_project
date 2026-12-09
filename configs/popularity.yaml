@@ -1,0 +1,15 @@
+seed: 42
+device: cpu
+data:
+  processed_dir: data/processed
+  positive_threshold: 4
+  split_method: global_time
+  split_ratios: [0.8, 0.1, 0.1]
+model:
+  name: most_popular
+evaluation:
+  top_k: [10, 20]
+  user_batch_size: 256
+  monitor: ndcg@20
+  candidate_policy: train_positive_items
+output_dir: outputs/popularity_run_001
